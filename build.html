@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Build your own · Atelier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@300;500;700&family=Frank+Ruhl+Libre:wght@300;500;700&family=Heebo:wght@300;400;500;700&family=Inter:wght@300;400;500;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body data-page="build">
+  <div id="site-header"></div>
+
+  <main>
+    <section id="builder" style="padding-top:56px">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <div class="eyebrow" data-t="buildEyebrow"></div>
+            <h2 data-t="buildH2"></h2>
+          </div>
+          <p data-t="buildP"></p>
+        </div>
+        <div class="builder">
+          <form id="form" onsubmit="return false" autocomplete="off">
+            <fieldset><legend data-t="lgTennis"></legend><div class="seg" id="g-type-t"></div></fieldset>
+            <fieldset><legend data-t="lgLux"></legend><div class="seg" id="g-type-l"></div></fieldset>
+            <div id="dyn-setting"></div>
+            <fieldset><legend data-t="lgMetal"></legend><div class="seg" id="g-metal"></div></fieldset>
+            <fieldset><legend data-t="lgKarat"></legend><div class="seg" id="g-karat"></div></fieldset>
+            <fieldset><legend data-t="lgStone"></legend><div class="seg" id="g-stone"></div></fieldset>
+            <fieldset><legend data-t="lgShape"></legend><div class="seg" id="g-shape"></div></fieldset>
+            <div id="dyn-carat"></div>
+            <div id="dyn-size"></div>
+            <fieldset><legend data-t="lgQuality"></legend><div class="seg" id="g-quality"></div></fieldset>
+            <div class="fields">
+              <label class="f full"><span data-t="lgNotes"></span><textarea id="notes" data-tp="notesPh"></textarea></label>
+              <label class="f"><span data-t="lgName"></span><input type="text" id="cname" autocomplete="name"></label>
+              <label class="f"><span data-t="lgPhone"></span><input type="tel" id="cphone" dir="ltr" autocomplete="tel"></label>
+            </div>
+          </form>
+
+          <aside class="preview" data-ta="prevAria">
+            <div class="stage" id="prevArt"><div class="cap"><span data-t="capPrev"></span><span id="prevLabel"></span></div></div>
+            <div class="sum">
+              <dl id="summary"></dl>
+              <p class="quote" data-t="quoteNote"></p>
+            </div>
+            <div class="acts2">
+              <a class="btn accent" id="wa" href="#builder" target="_blank" rel="noopener" data-t="waBtn"></a>
+              <button class="btn ghost" id="copy" type="button" data-t="copyBtn"></button>
+            </div>
+            <p class="muted" id="copyMsg" style="font-size:.85rem;margin-top:8px" aria-live="polite"></p>
+            <textarea id="copybox" readonly style="position:absolute;opacity:0;pointer-events:none;height:1px;width:1px" aria-hidden="true" tabindex="-1"></textarea>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

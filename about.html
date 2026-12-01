@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>About & Contact · Atelier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@300;500;700&family=Frank+Ruhl+Libre:wght@300;500;700&family=Heebo:wght@300;400;500;700&family=Inter:wght@300;400;500;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body data-page="about">
+  <div id="site-header"></div>
+
+  <main>
+    <section id="process" style="padding-top:56px">
+      <div class="wrap">
+        <div class="head"><div><div class="eyebrow" data-t="processEyebrow"></div><h2 data-t="processH2"></h2></div></div>
+        <div class="steps">
+          <div class="step"><b>1</b><h3 data-t="s1t"></h3><p data-t="s1p"></p></div>
+          <div class="step"><b>2</b><h3 data-t="s2t"></h3><p data-t="s2p"></p></div>
+          <div class="step"><b>3</b><h3 data-t="s3t"></h3><p data-t="s3p"></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" style="border-top:1px solid var(--line)">
+      <div class="wrap two">
+        <div class="about">
+          <div class="eyebrow" data-t="aboutEyebrow"></div>
+          <h2 style="font-size:clamp(1.8rem,4.4vw,2.8rem);font-weight:300;margin:10px 0 18px" data-t="aboutH2"></h2>
+          <p data-t="aboutP"></p>
+        </div>
+        <div id="contact">
+          <div class="eyebrow" data-t="contactEyebrow"></div>
+          <h2 style="font-size:clamp(1.8rem,4.4vw,2.8rem);font-weight:300;margin:10px 0 18px" data-t="contactH2"></h2>
+          <div>
+            <div class="crow"><span data-t="kWa"></span><span dir="ltr" data-config="phoneDisplay"></span></div>
+            <div class="crow"><span data-t="kMail"></span><span dir="ltr" data-config="emailDisplay"></span></div>
+            <div class="crow"><span data-t="kAppt"></span><span data-t="kApptV"></span></div>
+          </div>
+          <div style="margin-top:22px"><a class="btn" data-wa-link href="#" target="_blank" rel="noopener" data-t="kBtn"></a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

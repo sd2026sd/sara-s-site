@@ -1,0 +1,135 @@
+{
+  "_help": "Each piece is one entry. To change a name or description, edit the text here. To add a piece, copy an entry, give it a new id, and set its category. Photos go in the img folder. Prices are NOT shown: every piece says 'Priced per order' until pricing is consistent.",
+  "catalog": [
+    {
+      "id": "TEN-001",
+      "category": "necklaces",
+      "img": "n-heart",
+      "name": { "en": "Heart Pendant Necklace", "he": "שרשרת עם תליון לב" },
+      "tag": "necklace",
+      "builder": { "type": "necklace", "metal": "rose", "shape": "heart", "ci": 0.3 }
+    },
+    {
+      "id": "TEN-002",
+      "category": "necklaces",
+      "img": "n-pear",
+      "name": { "en": "Pear Pendant Necklace", "he": "שרשרת עם תליון אגס" },
+      "tag": "necklace",
+      "builder": { "type": "necklace", "metal": "yellow", "shape": "pear", "ci": 0.3 }
+    },
+    {
+      "id": "TEN-003",
+      "category": "necklaces",
+      "img": "n-tennis",
+      "name": { "en": "Round Tennis Necklace", "he": "שרשרת טניס עגולה" },
+      "tag": "necklace",
+      "builder": { "type": "necklace", "metal": "white", "shape": "round", "ci": 0.6 }
+    },
+    {
+      "id": "TEN-004",
+      "category": "necklaces",
+      "img": "n-layered",
+      "name": { "en": "Layered Necklaces", "he": "שרשראות בשכבות" },
+      "tag": "necklace",
+      "builder": { "type": "necklace", "metal": "yellow", "shape": "pear", "ci": 0.5 }
+    },
+    {
+      "id": "TEN-005",
+      "category": "earrings",
+      "img": "e-hoop-ear",
+      "name": { "en": "Inside-Out Hoop Earrings", "he": "עגילי חישוק משובצים" },
+      "tag": "earrings",
+      "builder": { "type": "earrings", "metal": "white", "shape": "round", "ci": 0.5 }
+    },
+    {
+      "id": "TEN-006",
+      "category": "earrings",
+      "img": "e-hoop-stand",
+      "name": { "en": "Diamond Hoops", "he": "חישוקי יהלומים" },
+      "tag": "earrings",
+      "builder": { "type": "earrings", "metal": "white", "shape": "round", "ci": 0.6 }
+    },
+    {
+      "id": "TEN-007",
+      "category": "bracelets",
+      "img": "b-six",
+      "name": { "en": "Round Tennis Bracelets", "he": "צמידי טניס עגולים" },
+      "tag": "bracelet",
+      "builder": { "type": "bracelet", "metal": "white", "shape": "round", "ci": 0.5 }
+    },
+    {
+      "id": "TEN-008",
+      "category": "bracelets",
+      "img": "b-trio",
+      "name": { "en": "Tennis Bracelet Trio", "he": "שלישיית צמידי טניס" },
+      "tag": "bracelet",
+      "builder": { "type": "bracelet", "metal": "yellow", "shape": "emerald", "ci": 0.5 }
+    },
+    {
+      "id": "LUX-001",
+      "category": "luxury",
+      "img": "l-halo",
+      "name": { "en": "Hidden Halo Ring", "he": "טבעת אירוסין עם הילה נסתרת" },
+      "tag": "engagement",
+      "builder": { "type": "engagement", "metal": "yellow", "shape": "oval", "ci": 0.6, "setting": "halo" }
+    },
+    {
+      "id": "LUX-002",
+      "category": "luxury",
+      "img": "l-solitaire",
+      "name": { "en": "Round Solitaire Ring", "he": "טבעת סוליטר עגולה" },
+      "tag": "engagement",
+      "builder": { "type": "engagement", "metal": "yellow", "shape": "round", "ci": 0.6, "setting": "solitaire" }
+    },
+    {
+      "id": "LUX-003",
+      "category": "luxury",
+      "img": "l-eternity",
+      "name": { "en": "Oval Eternity Band", "he": "טבעת אטרניטי אובלים" },
+      "tag": "eternity",
+      "builder": { "type": "eternity", "metal": "white", "shape": "oval", "ci": 0.5 }
+    },
+    {
+      "id": "LUX-004",
+      "category": "luxury",
+      "img": "l-cable",
+      "name": { "en": "Solitaire Cable Bracelet", "he": "צמיד כבל עם סוליטר" },
+      "tag": "bracelet",
+      "builder": { "type": "bracelet", "metal": "rose", "shape": "round", "ci": 0.2 }
+    }
+  ],
+  "reserve": [
+    {
+      "id": "RES-001",
+      "no": "No. 01",
+      "name": "Aurora",
+      "img": "r-ring",
+      "text": { "en": "A pear diamond resting on a sculpted pavé band that wraps around the finger.", "he": "יהלום אגס על טבעת פאבה מפוסלת שעוטפת את האצבע." },
+      "builder": { "type": "engagement", "metal": "white", "shape": "pear", "ci": 0.5, "setting": "solitaire" }
+    },
+    {
+      "id": "RES-002",
+      "no": "No. 02",
+      "name": "Meridian",
+      "img": "r-bracelet",
+      "text": { "en": "A bracelet where each stone sits at its own angle, stepping across the wrist.", "he": "צמיד שבו כל אבן יושבת בזווית אחרת ופוסעת לאורך פרק היד." },
+      "builder": { "type": "bracelet", "metal": "yellow", "shape": "emerald", "ci": 0.5 }
+    },
+    {
+      "id": "RES-003",
+      "no": "No. 03",
+      "name": "Nocturne",
+      "img": "r-choker",
+      "text": { "en": "An open choker of graduated pear stones, ending in a single drop.", "he": "צווארון פתוח של אבני אגס מדורגות, שמסתיים בטיפה אחת." },
+      "builder": { "type": "necklace", "metal": "yellow", "shape": "pear", "ci": 0.5 }
+    },
+    {
+      "id": "RES-004",
+      "no": "No. 04",
+      "name": "Lumen",
+      "img": "r-set",
+      "text": { "en": "Cluster earrings of pear and marquise stones with a yellow drop, worn with a pear necklace.", "he": "עגילי אשכול מאבני אגס ומרקיז עם טיפה צהובה, לצד שרשרת אגס." },
+      "builder": { "type": "earrings", "metal": "white", "shape": "pear", "ci": 0.5 }
+    }
+  ]
+}
