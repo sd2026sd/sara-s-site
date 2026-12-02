@@ -1,9 +1,10 @@
 /* Shared behavior for every page: header and footer, language switch, catalog and Reserve lists, and the builder.
    PLACEHOLDERS: change the four values in CONFIG below. Everything else reads from them. */
 const CONFIG = {
-  whatsappNumber: '972500000000',   // international format, no + or spaces. PLACEHOLDER
-  phoneDisplay: '+972 50-000-0000', // shown on the Contact section. PLACEHOLDER
-  emailDisplay: 'hello@example.com', // shown on the Contact section. PLACEHOLDER
+  whatsappNumber: '972526662196',   // international format, no + or spaces. From Sara: confirm final
+  phoneDisplay: '+972 52-666-2196', // WhatsApp number shown on the site. From Sara: confirm final
+  mobileDisplay: '+1 818-675-2456', // phone number shown on the site. From Sara: confirm final
+  emailDisplay: 'saradiamonds18@gmail.com', // shown on the site. From Sara: confirm final
   quoteEndpoint: '',                // leave empty for now (WhatsApp). Later: a URL that receives quote requests.
   showPrices: false                 // keep false until Sara's pricing is consistent. Prices live in data/items.json as "price".
 };
@@ -25,7 +26,7 @@ const CONFIG = {
       heroF1: 'Lab-grown and natural diamonds', heroF2: 'Yellow, white and rose gold', heroF3: 'Priced per order',
       teaserTennis: 'Tennis', teaserTennisP: 'Necklaces, earrings and bracelets in classic and modern styles.',
       teaserLux: 'Custom Luxury', teaserLuxP: 'Engagement rings and eternity bands, made around your story.',
-      teaserReserve: 'Reserve', teaserReserveP: 'My own designs, in small numbers.',
+      teaserReserve: 'Reserve', teaserReserveP: 'Specialty pieces in a class of their own.',
       teaserBuild: 'Build your own', teaserBuildP: 'Choose gold, stone, shape and size, then request a quote.',
       tennisEyebrow: 'Tennis', tennisH2: 'Tennis collections',
       tennisP: 'Necklaces, earrings and bracelets in classic and modern styles. Start from any piece and change it to suit you.',
@@ -40,7 +41,7 @@ const CONFIG = {
       luxBtn1: 'Request a bespoke piece', luxBtn2: 'See Reserve designs',
       ringAlt: 'Oval diamond eternity band', shapesCap: 'Choose your shape: cushion, oval, emerald, marquise, heart or round.',
       resEyebrow: 'Reserve Collection', resH2: 'Reserve',
-      resP: 'My own designs, in small numbers. Each piece was made as a work in itself.',
+      resP: 'My specialty pieces, in a class above conventional jewelry and made in small numbers. Each one is a work in itself.',
       resManifesto: 'Here I set the rules of classic tennis aside. Every piece started with a single sketch and was built around one stone.',
       detailsReq: 'Details on request', inspired: 'Design inspired by this piece',
       buildEyebrow: 'Build your own', buildH2: 'Build your piece',
@@ -59,7 +60,7 @@ const CONFIG = {
       aboutEyebrow: 'About', aboutH2: 'About',
       aboutP: "I'm a private jeweler. Every commission starts with a conversation about what matters to you: style, occasion and budget. From there I propose a design, show samples and make a piece that is right for you.",
       contactEyebrow: 'Contact', contactH2: 'Get in touch', kWa: 'WhatsApp', kMail: 'Email', kAppt: 'Appointments', kApptV: 'By arrangement',
-      kBtn: 'Request a quote', foot: 'Preview site. Contact details and copy are placeholders.', footPrivacy: 'Privacy Policy', footReturns: 'Returns & Exchanges', footTerms: 'Terms of Use', menuAria: 'Menu', discover: 'Discover', ctaH: "Let's start with a conversation", ctaP: "Tell us what you have in mind and we'll come back with a personal quote.", footTag: 'Private jeweler. Tennis jewelry, custom luxury pieces and Reserve designs.', footExplore: 'Explore', mailBtn: 'Send request by email', mailSubject: 'Quote request', mailGeneral: 'Email us',
+      kBtn: 'Request a quote', foot: 'Preview site. Contact details and copy are placeholders.', footPrivacy: 'Privacy Policy', footReturns: 'Returns & Exchanges', footTerms: 'Terms of Use', menuAria: 'Menu', discover: 'Discover', ctaH: "Let's start with a conversation", ctaP: "Tell us what you have in mind and we'll come back with a personal quote.", footTag: 'Private jeweler. Tennis jewelry, custom luxury pieces and Reserve designs.', footExplore: 'Explore', mailBtn: 'Send request by email', mailSubject: 'Quote request', mailGeneral: 'Email us', kPhone: 'Phone',
       waHi: "Hi, I'd like a quote for a piece:", waLux: "Hi, I'd like to talk about a bespoke piece.",
       waNotes: 'Notes', waName: 'Name', waPhone: 'Phone',
       inspPrefix: 'Inspired by: ', inspReserve: 'Inspired by Reserve ',
@@ -86,7 +87,7 @@ const CONFIG = {
       heroF1: 'יהלומי מעבדה וטבעיים', heroF2: 'זהב צהוב, לבן ורוזה', heroF3: 'מחיר לפי הזמנה',
       teaserTennis: 'טניס', teaserTennisP: 'שרשראות, עגילים וצמידים בסגנון קלאסי ומודרני.',
       teaserLux: 'יוקרה בעיצוב אישי', teaserLuxP: 'טבעות אירוסין וטבעות אטרניטי, שנוצרות סביב הסיפור שלך.',
-      teaserReserve: 'Reserve', teaserReserveP: 'העיצובים שלי, בכמות קטנה.',
+      teaserReserve: 'Reserve', teaserReserveP: 'יצירות מיוחדות במעמד משלהן.',
       teaserBuild: 'בנו תכשיט', teaserBuildP: 'בחרו זהב, אבן, צורה וגודל, ובקשו הצעת מחיר.',
       tennisEyebrow: 'טניס', tennisH2: 'קולקציות טניס',
       tennisP: 'שרשראות, עגילים וצמידים בסגנון קלאסי ומודרני. אפשר להתחיל מכל פריט ולשנות אותו.',
@@ -101,7 +102,7 @@ const CONFIG = {
       luxBtn1: 'בקשה לתכשיט בעיצוב אישי', luxBtn2: 'לעיצובי Reserve',
       ringAlt: 'טבעת אטרניטי עם יהלומי אובל', shapesCap: 'בחרו צורה: קושן, אובל, אמרלד, מרקיז, לב או עגול.',
       resEyebrow: 'Reserve Collection', resH2: 'Reserve',
-      resP: 'העיצובים שלי, בכמות קטנה. כל חתיכה נוצרה כעבודה בפני עצמה.',
+      resP: 'היצירות המיוחדות שלי, ברמה גבוהה מהתכשיט המקובל ובכמות קטנה. כל יצירה היא עבודה בפני עצמה.',
       resManifesto: 'כאן אני משאירה את הכללים של הטניס הקלאסי בצד. כל חתיכה התחילה משרטוט אחד, ונבנתה סביב אבן אחת.',
       detailsReq: 'פרטים לפי בקשה', inspired: 'עיצוב בהשראתה',
       buildEyebrow: 'בנו תכשיט', buildH2: 'בנו את התכשיט שלכם',
@@ -120,7 +121,7 @@ const CONFIG = {
       aboutEyebrow: 'אודות', aboutH2: 'אודות',
       aboutP: 'אני תכשיטנית פרטית. כל עבודה מתחילה בשיחה על מה שחשוב לך: סגנון, אירוע ותקציב. משם אני מציעה עיצוב, מראה דוגמאות ומייצרת תכשיט שמתאים בדיוק לך.',
       contactEyebrow: 'יצירת קשר', contactH2: 'צרו קשר', kWa: 'וואטסאפ', kMail: 'מייל', kAppt: 'פגישות', kApptV: 'בתיאום מראש',
-      kBtn: 'בקשת הצעת מחיר', foot: 'אתר תצוגה. פרטי הקשר והטקסטים הם placeholder.', footPrivacy: 'מדיניות פרטיות', footReturns: 'החזרות והחלפות', footTerms: 'תנאי שימוש', menuAria: 'תפריט', discover: 'גלו עוד', ctaH: 'בואו נתחיל בשיחה', ctaP: 'ספרו לנו מה אתם מחפשים ונחזור אליכם עם הצעת מחיר אישית.', footTag: 'תכשיטנית פרטית. תכשיטי טניס, תכשיטי יוקרה בעיצוב אישי ועיצובי Reserve.', footExplore: 'גלו', mailBtn: 'שליחת הבקשה במייל', mailSubject: 'בקשת הצעת מחיר', mailGeneral: 'שלחו לנו מייל',
+      kBtn: 'בקשת הצעת מחיר', foot: 'אתר תצוגה. פרטי הקשר והטקסטים הם placeholder.', footPrivacy: 'מדיניות פרטיות', footReturns: 'החזרות והחלפות', footTerms: 'תנאי שימוש', menuAria: 'תפריט', discover: 'גלו עוד', ctaH: 'בואו נתחיל בשיחה', ctaP: 'ספרו לנו מה אתם מחפשים ונחזור אליכם עם הצעת מחיר אישית.', footTag: 'תכשיטנית פרטית. תכשיטי טניס, תכשיטי יוקרה בעיצוב אישי ועיצובי Reserve.', footExplore: 'גלו', mailBtn: 'שליחת הבקשה במייל', mailSubject: 'בקשת הצעת מחיר', mailGeneral: 'שלחו לנו מייל', kPhone: 'טלפון',
       waHi: 'שלום, אשמח להצעת מחיר לתכשיט:', waLux: 'שלום, אשמח לדבר על תכשיט בעיצוב אישי.',
       waNotes: 'הערות', waName: 'שם', waPhone: 'טלפון',
       inspPrefix: 'בהשראת: ', inspReserve: 'בהשראת Reserve ',
@@ -274,7 +275,7 @@ const CONFIG = {
       footEl.innerHTML = '<footer><div class="wrap"><div class="fgrid">' +
         '<div><div class="wm">' + t('brand') + '</div><p>' + t('footTag') + '</p></div>' +
         '<div><h4>' + t('footExplore') + '</h4><ul>' + links + '</ul></div>' +
-        '<div><h4>' + t('contactEyebrow') + '</h4><ul><li>' + t('kWa') + ': <span dir="ltr">' + CONFIG.phoneDisplay + '</span></li><li>' + t('kMail') + ': <span dir="ltr">' + CONFIG.emailDisplay + '</span></li></ul></div>' +
+        '<div><h4>' + t('contactEyebrow') + '</h4><ul><li>' + t('kWa') + ': <span dir="ltr">' + CONFIG.phoneDisplay + '</span></li><li>' + t('kPhone') + ': <span dir="ltr">' + CONFIG.mobileDisplay + '</span></li><li>' + t('kMail') + ': <span dir="ltr">' + CONFIG.emailDisplay + '</span></li></ul></div>' +
         '</div><div class="fbottom"><p>' + t('foot') + '</p><nav class="legal-links"><a href="privacy' + sfx + '.html">' + t('footPrivacy') + '</a><a href="returns' + sfx + '.html">' + t('footReturns') + '</a><a href="terms' + sfx + '.html">' + t('footTerms') + '</a></nav></div></div></footer>';
     }
     const btn = document.getElementById('langBtn');
