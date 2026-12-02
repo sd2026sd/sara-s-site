@@ -239,22 +239,22 @@ html[lang="he"] .menu { margin-left: 0; margin-right: -10px; }
 }
 
 /* contact page */
-.cpage { max-width: 960px; }
-.cpage h1 { font-size: clamp(3rem, 9vw, 5.5rem); font-weight: 300; text-align: center; }
-.cpage .intro { text-align: center; max-width: 30em; margin: 36px auto 72px; color: var(--muted); }
+.cpage { max-width: 720px; }
+.cpage h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 300; text-align: center; }
+.cpage .intro { text-align: center; max-width: 32em; margin: 20px auto 40px; color: var(--muted); font-size: .95rem; }
 .cpage .intro a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
-.cform { display: grid; gap: 24px; position: relative; }
-.cform .row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
-.cform input[type=text], .cform input[type=email], .cform input[type=tel], .cform textarea { width: 100%; border: 1px solid var(--fg); border-radius: 0; background: transparent; color: var(--fg); padding: 1.25rem 1.4rem; font: 400 1rem var(--body); }
-.cform textarea { min-height: 260px; resize: vertical; }
+.cform { display: grid; gap: 14px; position: relative; }
+.cform .row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.cform input[type=text], .cform input[type=email], .cform input[type=tel], .cform textarea { width: 100%; border: 1px solid var(--fg); border-radius: 0; background: transparent; color: var(--fg); padding: .85rem 1rem; font: 400 .95rem var(--body); }
+.cform textarea { min-height: 150px; resize: vertical; }
 .cform ::placeholder { color: var(--muted); opacity: 1; }
 .cform input:focus-visible, .cform textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .cform fieldset.how { margin: 0; }
-.cform .how legend { font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+.cform .how legend { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
 .cform .radios { display: flex; gap: 14px 36px; flex-wrap: wrap; }
-.cform .radios label { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: 1.05rem; }
-.cform input[type=radio] { accent-color: var(--fg); width: 20px; height: 20px; margin: 0; }
-.cform .submit { justify-self: start; background: none; border: 0; border-bottom: 1.5px solid var(--fg); padding: 0 0 5px; font: 600 .95rem var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--fg); cursor: pointer; }
+.cform .radios label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: .95rem; }
+.cform input[type=radio] { accent-color: var(--fg); width: 17px; height: 17px; margin: 0; }
+.cform .submit { justify-self: start; background: none; border: 0; border-bottom: 1.5px solid var(--fg); padding: 0 0 5px; font: 600 .85rem var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--fg); cursor: pointer; }
 .cform .submit:disabled { opacity: .5; cursor: wait; }
 .cform .hp { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); opacity: 0; pointer-events: none; }
 #cfMsg { min-height: 1.6em; font-size: .95rem; color: var(--muted); }
