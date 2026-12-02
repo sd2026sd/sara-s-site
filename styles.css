@@ -196,7 +196,7 @@ footer { background: var(--bg); border-top: 1px solid var(--line); padding-block
 
 /* Hebrew: no letter-spacing or uppercase on Hebrew text */
 html[lang="he"] .eyebrow, html[lang="he"] .btn, html[lang="he"] .chip, html[lang="he"] .link, html[lang="he"] .card .tag,
-html[lang="he"] nav#mainnav, html[lang="he"] legend, html[lang="he"] .tile .more, html[lang="he"] .fcol, html[lang="he"] .fright h4, html[lang="he"] .fbottom, html[lang="he"] .hero .facts,
+html[lang="he"] nav#mainnav, html[lang="he"] legend, html[lang="he"] .tile .more, html[lang="he"] .fcol, html[lang="he"] .fcta, html[lang="he"] .cform .how legend, html[lang="he"] .cform .submit, html[lang="he"] .fright h4, html[lang="he"] .fbottom, html[lang="he"] .hero .facts,
 html[lang="he"] .brand small, html[lang="he"] .rcard .no { letter-spacing: .04em; text-transform: none; }
 html[lang="he"] .menu { margin-left: 0; margin-right: -10px; }
 
@@ -237,3 +237,27 @@ html[lang="he"] .menu { margin-left: 0; margin-right: -10px; }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* contact page */
+.cpage { max-width: 960px; }
+.cpage h1 { font-size: clamp(3rem, 9vw, 5.5rem); font-weight: 300; text-align: center; }
+.cpage .intro { text-align: center; max-width: 30em; margin: 36px auto 72px; color: var(--muted); }
+.cpage .intro a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.cform { display: grid; gap: 24px; position: relative; }
+.cform .row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+.cform input[type=text], .cform input[type=email], .cform input[type=tel], .cform textarea { width: 100%; border: 1px solid var(--fg); border-radius: 0; background: transparent; color: var(--fg); padding: 1.25rem 1.4rem; font: 400 1rem var(--body); }
+.cform textarea { min-height: 260px; resize: vertical; }
+.cform ::placeholder { color: var(--muted); opacity: 1; }
+.cform input:focus-visible, .cform textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cform fieldset.how { margin: 0; }
+.cform .how legend { font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+.cform .radios { display: flex; gap: 14px 36px; flex-wrap: wrap; }
+.cform .radios label { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: 1.05rem; }
+.cform input[type=radio] { accent-color: var(--fg); width: 20px; height: 20px; margin: 0; }
+.cform .submit { justify-self: start; background: none; border: 0; border-bottom: 1.5px solid var(--fg); padding: 0 0 5px; font: 600 .95rem var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--fg); cursor: pointer; }
+.cform .submit:disabled { opacity: .5; cursor: wait; }
+.cform .hp { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); opacity: 0; pointer-events: none; }
+#cfMsg { min-height: 1.6em; font-size: .95rem; color: var(--muted); }
+#cfMsg[data-state="error"] { color: #9B2C2C; }
+.fcta { display: inline-block; margin-top: 20px; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; border-bottom: 1px solid currentColor; padding-bottom: 3px; text-decoration: none; }
+@media (max-width: 640px) { .cform .row2 { grid-template-columns: minmax(0, 1fr); } .cpage .intro { margin-bottom: 48px; } }

@@ -1,0 +1,9 @@
+{
+  "name": "sara-diamonds-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sara Diamonds website. Static pages plus one Vercel function (api/contact.js) that emails contact form messages.",
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  }
+}

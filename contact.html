@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Contact · Sara Diamonds</title>
+  <meta name="description" content="Contact Sara Diamonds for custom pieces and general inquiries.">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body data-page="contact">
+  <div id="site-header"></div>
+
+  <main>
+    <section style="padding-top:72px">
+      <div class="wrap cpage">
+        <h1 data-t="cfH"></h1>
+        <p class="intro"><span data-t="cfIntro1"></span> <a href="#" data-mail-link><span data-config="emailDisplay"></span></a> <span data-t="cfIntro2"></span></p>
+
+        <form class="cform" id="contactForm" novalidate>
+          <div class="row2">
+            <input type="text" name="name" data-ph="cfName" autocomplete="name" required>
+            <input type="email" name="email" data-ph="cfEmail" autocomplete="email" dir="auto" required>
+          </div>
+          <input type="tel" name="phone" data-ph="cfPhone" autocomplete="tel" dir="auto">
+          <textarea name="message" id="cfText" data-ph="cfMsg" required></textarea>
+          <p class="muted" id="cfNote" data-t="cfQuoteNote" hidden></p>
+
+          <fieldset class="how">
+            <legend data-t="cfHow"></legend>
+            <div class="radios">
+              <label><input type="radio" name="pref" value="email" checked><span data-t="cfPrefEmail"></span></label>
+              <label><input type="radio" name="pref" value="phone"><span data-t="cfPrefPhone"></span></label>
+              <label><input type="radio" name="pref" value="whatsapp"><span data-t="cfPrefWa"></span></label>
+            </div>
+          </fieldset>
+
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="submit" type="submit" data-t="cfSubmit"></button>
+          <p id="cfMsg" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

@@ -1,11 +1,8 @@
 /* Shared behavior for every page: header and footer, language switch, catalog and Reserve lists, and the builder.
    PLACEHOLDERS: change the four values in CONFIG below. Everything else reads from them. */
 const CONFIG = {
-  whatsappNumber: '972526662196',   // international format, no + or spaces. From Sara: confirm final
-  phoneDisplay: '+972 52-666-2196', // WhatsApp number shown on the site. From Sara: confirm final
-  mobileDisplay: '+1 818-675-2456', // phone number shown on the site. From Sara: confirm final
-  emailDisplay: 'saradiamonds18@gmail.com', // shown on the site. From Sara: confirm final
-  quoteEndpoint: '',                // leave empty for now (WhatsApp). Later: a URL that receives quote requests.
+  emailDisplay: 'saradiamonds18@gmail.com', // shown on the site and receives contact form messages. From Sara: confirm final
+  formEndpoint: '/api/contact',     // the Vercel function (api/contact.js) that emails Sara. Set to '' to make the form open the visitor's email app instead.
   showPrices: false                 // keep false until Sara's pricing is consistent. Prices live in data/items.json as "price".
 };
 
@@ -18,7 +15,7 @@ const CONFIG = {
   const T = {
     en: {
       brand: 'Sara Diamonds', brandSub: 'PRIVATE JEWELER', strip: 'Preview site: names, descriptions and contact details are placeholders.',
-      navTennis: 'Tennis', navLux: 'Custom Luxury', navReserve: 'Reserve', navBuild: 'Build your own', navAbout: 'About & Contact',
+      navTennis: 'Tennis', navLux: 'Custom Luxury', navReserve: 'Reserve', navBuild: 'Build your own', navAbout: 'About',
       langBtn: 'עברית', langAria: 'Switch to Hebrew',
       heroEyebrow: 'Necklaces · Earrings · Bracelets', heroH1: 'Tennis jewelry, designed by you.',
       heroLead: 'Tennis necklaces, earrings and bracelets, alongside custom luxury jewelry. Every piece is built from your choices: gold color, diamond shape and size.',
@@ -51,7 +48,7 @@ const CONFIG = {
       notesPh: 'e.g. occasion, rough budget, inspiration', lgName: 'Name', lgPhone: 'Phone',
       prevAria: 'Preview', capPrev: 'Illustrative preview',
       quoteNote: "Pricing depends on your choices. Once you send the request, I'll reply with a quote.",
-      waBtn: 'Send request on WhatsApp', copyBtn: 'Copy summary', copied: 'Summary copied.', copyManual: 'Select the text and copy it.',
+      copyBtn: 'Copy summary', copied: 'Summary copied.', copyManual: 'Select the text and copy it.',
       sent: 'Thank you. Your request was sent, and I will reply with a quote.',
       processEyebrow: 'Process', processH2: 'How it works',
       s1t: 'Choose or build', s1p: 'Start from a piece in the collection, or build one from scratch.',
@@ -59,9 +56,9 @@ const CONFIG = {
       s3t: 'Making and delivery', s3p: 'The piece is made as agreed, then handed over in person or shipped.',
       aboutEyebrow: 'About', aboutH2: 'About',
       aboutP: "I'm a private jeweler. Every commission starts with a conversation about what matters to you: style, occasion and budget. From there I propose a design, show samples and make a piece that is right for you.",
-      contactEyebrow: 'Contact', contactH2: 'Get in touch', kWa: 'WhatsApp', kMail: 'Email', kAppt: 'Appointments', kApptV: 'By arrangement',
-      kBtn: 'Request a quote', foot: 'Preview site. Contact details and copy are placeholders.', footPrivacy: 'Privacy Policy', footReturns: 'Returns & Exchanges', footTerms: 'Terms of Use', menuAria: 'Menu', discover: 'Discover', ctaH: "Let's start with a conversation", ctaP: "Tell us what you have in mind and we'll come back with a personal quote.", footTag: 'Private jeweler. Tennis jewelry, custom luxury pieces and Reserve designs.', footExplore: 'Explore', mailBtn: 'Send request by email', mailSubject: 'Quote request', mailGeneral: 'Email us', kPhone: 'Phone', footHome: 'Homepage',
-      waHi: "Hi, I'd like a quote for a piece:", waLux: "Hi, I'd like to talk about a bespoke piece.",
+      contactEyebrow: 'Contact', contactH2: 'Get in touch', kMail: 'Email', kAppt: 'Appointments', kApptV: 'By arrangement',
+      kBtn: 'Request a quote', foot: 'Preview site. Contact details and copy are placeholders.', footPrivacy: 'Privacy Policy', footReturns: 'Returns & Exchanges', footTerms: 'Terms of Use', menuAria: 'Menu', discover: 'Discover', ctaH: "Let's start with a conversation", ctaP: "Tell us what you have in mind and we'll come back with a personal quote.", footTag: 'Private jeweler. Tennis jewelry, custom luxury pieces and Reserve designs.', footExplore: 'Explore', mailBtn: 'Send request by email', mailSubject: 'Quote request', mailGeneral: 'Email us', footHome: 'Homepage', navContact: 'Contact', cfH: 'Contact', cfIntro1: 'For custom designs, size adjustments, requests or any questions please email', cfIntro2: 'or fill out the form below.', cfName: 'Name', cfEmail: 'Email', cfPhone: 'Phone', cfMsg: 'Comment', cfHow: 'How would you like us to contact you?', cfPrefEmail: 'Email', cfPrefPhone: 'Phone', cfPrefWa: 'WhatsApp', cfSubmit: 'Submit', cfSending: 'Sending…', cfThanks: 'Thank you. Your message was sent, and Sara will reply soon.', cfErr: 'Something went wrong. Please email us directly instead.', cfNeedPhone: 'Please add a phone number so we can reach you that way.', cfNeedFields: 'Please fill in your name, email and a message.', cfMailOpen: 'Your email app will open so you can send this message.', cfQuoteNote: 'Your piece details are included in the message.', cfBespoke: "Hi, I'd like to talk about a bespoke piece.",
+      waHi: "Hi, I'd like a quote for a piece:", 
       waNotes: 'Notes', waName: 'Name', waPhone: 'Phone',
       inspPrefix: 'Inspired by: ', inspReserve: 'Inspired by Reserve ',
       rType: 'Type', rSetting: 'Setting', rGold: 'Gold', rDiamond: 'Diamond', rCenter: 'Center diamond', rTotal: 'Total weight', rQuality: 'Quality',
@@ -79,7 +76,7 @@ const CONFIG = {
     },
     he: {
       brand: 'Sara Diamonds', brandSub: 'תכשיטנית פרטית', strip: 'אתר תצוגה: שמות, תיאורים ופרטי קשר הם placeholder.',
-      navTennis: 'טניס', navLux: 'יוקרה בעיצוב אישי', navReserve: 'Reserve', navBuild: 'בנו תכשיט', navAbout: 'אודות ויצירת קשר',
+      navTennis: 'טניס', navLux: 'יוקרה בעיצוב אישי', navReserve: 'Reserve', navBuild: 'בנו תכשיט', navAbout: 'אודות',
       langBtn: 'English', langAria: 'החלפה לאנגלית',
       heroEyebrow: 'שרשראות · עגילים · צמידים', heroH1: 'תכשיטי טניס, בעיצוב שלך.',
       heroLead: 'שרשראות, עגילים וצמידי טניס, לצד תכשיטי יוקרה בעיצוב אישי. כל תכשיט נבנה לפי הבחירות שלך: צבע הזהב, צורת היהלום והגודל.',
@@ -112,7 +109,7 @@ const CONFIG = {
       notesPh: 'למשל: אירוע, תקציב משוער, השראה', lgName: 'שם', lgPhone: 'טלפון',
       prevAria: 'תצוגה מקדימה', capPrev: 'תצוגה להמחשה',
       quoteNote: 'המחיר נקבע לפי הבחירות שלך. אחרי שתשלחו את הבקשה אחזור עם הצעה.',
-      waBtn: 'שליחת הבקשה בוואטסאפ', copyBtn: 'העתקת הסיכום', copied: 'הסיכום הועתק.', copyManual: 'סמנו את הטקסט והעתיקו אותו.',
+      copyBtn: 'העתקת הסיכום', copied: 'הסיכום הועתק.', copyManual: 'סמנו את הטקסט והעתיקו אותו.',
       sent: 'תודה. הבקשה נשלחה, ואחזור אליכם עם הצעת מחיר.',
       processEyebrow: 'התהליך', processH2: 'איך זה עובד',
       s1t: 'בוחרים או בונים', s1p: 'מתחילים מפריט בקולקציה או בונים תכשיט מאפס.',
@@ -120,9 +117,9 @@ const CONFIG = {
       s3t: 'ייצור ומסירה', s3p: 'התכשיט נעשה לפי ההסכמות, ונמסר בפגישה או במשלוח.',
       aboutEyebrow: 'אודות', aboutH2: 'אודות',
       aboutP: 'אני תכשיטנית פרטית. כל עבודה מתחילה בשיחה על מה שחשוב לך: סגנון, אירוע ותקציב. משם אני מציעה עיצוב, מראה דוגמאות ומייצרת תכשיט שמתאים בדיוק לך.',
-      contactEyebrow: 'יצירת קשר', contactH2: 'צרו קשר', kWa: 'וואטסאפ', kMail: 'מייל', kAppt: 'פגישות', kApptV: 'בתיאום מראש',
-      kBtn: 'בקשת הצעת מחיר', foot: 'אתר תצוגה. פרטי הקשר והטקסטים הם placeholder.', footPrivacy: 'מדיניות פרטיות', footReturns: 'החזרות והחלפות', footTerms: 'תנאי שימוש', menuAria: 'תפריט', discover: 'גלו עוד', ctaH: 'בואו נתחיל בשיחה', ctaP: 'ספרו לנו מה אתם מחפשים ונחזור אליכם עם הצעת מחיר אישית.', footTag: 'תכשיטנית פרטית. תכשיטי טניס, תכשיטי יוקרה בעיצוב אישי ועיצובי Reserve.', footExplore: 'גלו', mailBtn: 'שליחת הבקשה במייל', mailSubject: 'בקשת הצעת מחיר', mailGeneral: 'שלחו לנו מייל', kPhone: 'טלפון', footHome: 'דף הבית',
-      waHi: 'שלום, אשמח להצעת מחיר לתכשיט:', waLux: 'שלום, אשמח לדבר על תכשיט בעיצוב אישי.',
+      contactEyebrow: 'יצירת קשר', contactH2: 'צרו קשר', kMail: 'מייל', kAppt: 'פגישות', kApptV: 'בתיאום מראש',
+      kBtn: 'בקשת הצעת מחיר', foot: 'אתר תצוגה. פרטי הקשר והטקסטים הם placeholder.', footPrivacy: 'מדיניות פרטיות', footReturns: 'החזרות והחלפות', footTerms: 'תנאי שימוש', menuAria: 'תפריט', discover: 'גלו עוד', ctaH: 'בואו נתחיל בשיחה', ctaP: 'ספרו לנו מה אתם מחפשים ונחזור אליכם עם הצעת מחיר אישית.', footTag: 'תכשיטנית פרטית. תכשיטי טניס, תכשיטי יוקרה בעיצוב אישי ועיצובי Reserve.', footExplore: 'גלו', mailBtn: 'שליחת הבקשה במייל', mailSubject: 'בקשת הצעת מחיר', mailGeneral: 'שלחו לנו מייל', footHome: 'דף הבית', navContact: 'יצירת קשר', cfH: 'יצירת קשר', cfIntro1: 'לעיצובים בהתאמה אישית, התאמות מידה, בקשות או כל שאלה, כתבו לנו בדוא"ל', cfIntro2: 'או מלאו את הטופס שלמטה.', cfName: 'שם', cfEmail: 'דוא"ל', cfPhone: 'טלפון', cfMsg: 'הודעה', cfHow: 'איך תרצו שניצור איתכם קשר?', cfPrefEmail: 'דוא"ל', cfPrefPhone: 'טלפון', cfPrefWa: 'וואטסאפ', cfSubmit: 'שליחה', cfSending: 'שולח…', cfThanks: 'תודה. ההודעה נשלחה, ושרה תחזור אליכם בקרוב.', cfErr: 'משהו השתבש. אנא כתבו לנו ישירות בדוא"ל.', cfNeedPhone: 'אנא הוסיפו מספר טלפון כדי שנוכל ליצור קשר בדרך זו.', cfNeedFields: 'אנא מלאו שם, דוא"ל והודעה.', cfMailOpen: 'אפליקציית הדוא"ל שלכם תיפתח כדי לשלוח את ההודעה.', cfQuoteNote: 'פרטי התכשיט כלולים בהודעה.', cfBespoke: 'שלום, אשמח לדבר על תכשיט בעיצוב אישי.',
+      waHi: 'שלום, אשמח להצעת מחיר לתכשיט:', 
       waNotes: 'הערות', waName: 'שם', waPhone: 'טלפון',
       inspPrefix: 'בהשראת: ', inspReserve: 'בהשראת Reserve ',
       rType: 'סוג', rSetting: 'שיבוץ', rGold: 'זהב', rDiamond: 'יהלום', rCenter: 'יהלום מרכזי', rTotal: 'משקל כולל', rQuality: 'איכות',
@@ -254,7 +251,8 @@ const CONFIG = {
     { id: 'luxury', href: 'luxury.html', k: 'navLux' },
     { id: 'reserve', href: 'reserve.html', k: 'navReserve' },
     { id: 'build', href: 'build.html', k: 'navBuild' },
-    { id: 'about', href: 'about.html', k: 'navAbout' }
+    { id: 'about', href: 'about.html', k: 'navAbout' },
+    { id: 'contact', href: 'contact.html', k: 'navContact' }
   ];
   function renderChrome() {
     const page = document.body.dataset.page || '';
@@ -275,18 +273,17 @@ const CONFIG = {
         '<ul class="fcol">' +
           '<li><a href="index.html">' + t('footHome') + '</a></li>' +
           '<li><a href="about.html#about">' + t('aboutEyebrow') + '</a></li>' +
-          '<li><a href="about.html#contact">' + t('contactEyebrow') + '</a></li>' +
+          '<li><a href="contact.html">' + t('contactEyebrow') + '</a></li>' +
         '</ul>' +
-        '<ul class="fcol">' + PAGES.filter(p => p.id !== 'about').map(p => '<li><a href="' + p.href + '">' + t(p.k) + '</a></li>').join('') + '</ul>' +
+        '<ul class="fcol">' + PAGES.filter(p => ['tennis', 'luxury', 'reserve', 'build'].includes(p.id)).map(p => '<li><a href="' + p.href + '">' + t(p.k) + '</a></li>').join('') + '</ul>' +
         '<ul class="fcol">' +
           '<li><a href="returns' + sfx + '.html">' + t('footReturns') + '</a></li>' +
           '<li><a href="terms' + sfx + '.html">' + t('footTerms') + '</a></li>' +
           '<li><a href="privacy' + sfx + '.html">' + t('footPrivacy') + '</a></li>' +
         '</ul>' +
         '<div class="fright"><h4>' + t('contactH2') + '</h4><p>' + t('ctaP') + '</p>' +
-          '<ul><li>' + t('kWa') + ': <span dir="ltr">' + CONFIG.phoneDisplay + '</span></li>' +
-          '<li>' + t('kPhone') + ': <span dir="ltr">' + CONFIG.mobileDisplay + '</span></li>' +
-          '<li>' + t('kMail') + ': <span dir="ltr">' + CONFIG.emailDisplay + '</span></li></ul></div>' +
+          '<ul><li>' + t('kMail') + ': <span dir="ltr">' + CONFIG.emailDisplay + '</span></li></ul>' +
+          '<a class="fcta" href="contact.html">' + t('kBtn') + '</a></div>' +
         '</div><div class="fbottom"><span>&copy; ' + new Date().getFullYear() + ' ' + t('brand') + '</span><span>' + t('foot') + '</span></div></div></footer>';
     }
     const btn = document.getElementById('langBtn');
@@ -304,9 +301,6 @@ const CONFIG = {
     document.querySelectorAll('[data-mail-link]').forEach(a => {
       a.href = 'mailto:' + CONFIG.emailDisplay + '?subject=' + encodeURIComponent(t('mailSubject'));
     });
-    document.querySelectorAll('[data-wa-link]').forEach(a => {
-      a.href = 'https://wa.me/' + CONFIG.whatsappNumber + '?text=' + encodeURIComponent(t('waLux'));
-    });
   }
 
   /* ---------- static text (anything with data-t) ---------- */
@@ -314,6 +308,8 @@ const CONFIG = {
     document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.getAttribute('data-t')); });
     document.querySelectorAll('[data-ta]').forEach(el => { el.setAttribute('aria-label', t(el.getAttribute('data-ta'))); });
     document.querySelectorAll('[data-alt]').forEach(el => { el.setAttribute('alt', t(el.getAttribute('data-alt'))); });
+    document.querySelectorAll('[data-ph]').forEach(el => { const v = t(el.getAttribute('data-ph')); el.setAttribute('placeholder', v); el.setAttribute('aria-label', v); });
+    const cm = document.getElementById('cfMsg'); if (cm && cm.dataset.key) cm.textContent = t(cm.dataset.key);
   }
 
   /* ---------- catalog (tennis and luxury pages) ---------- */
@@ -439,7 +435,7 @@ const CONFIG = {
     if (S.name.trim()) lines.push(t('waName') + ': ' + S.name.trim());
     if (S.phone.trim()) lines.push(t('waPhone') + ': ' + S.phone.trim());
     const txt = lines.join('\n');
-    // One structured quote request. WhatsApp and the future quoteEndpoint both send this same object.
+    // One structured quote request. The contact form and the email button both use this summary.
     LAST_QUOTE = {
       version: 1,
       lang: LANG,
@@ -449,7 +445,6 @@ const CONFIG = {
       notes: S.notes.trim(),
       summary: txt
     };
-    document.getElementById('wa').href = 'https://wa.me/' + CONFIG.whatsappNumber + '?text=' + encodeURIComponent(txt);
     const mailEl = document.getElementById('mail');
     if (mailEl) mailEl.href = 'mailto:' + CONFIG.emailDisplay + '?subject=' + encodeURIComponent(t('mailSubject')) + '&body=' + encodeURIComponent(txt);
     document.getElementById('copybox').value = txt;
@@ -505,22 +500,15 @@ const CONFIG = {
     } catch (err) {}
     form.addEventListener('change', onBuilderChange);
     document.getElementById('notes').addEventListener('input', e => { S.notes = e.target.value; update(); });
-    document.getElementById('cname').addEventListener('input', e => { S.name = e.target.value; update(); });
-    document.getElementById('cphone').addEventListener('input', e => { S.phone = e.target.value; update(); });
     document.getElementById('copy').addEventListener('click', () => {
       const box = document.getElementById('copybox'), msg = document.getElementById('copyMsg');
       const fallback = () => { box.style.cssText = 'position:static;opacity:1;width:100%;height:120px;margin-top:8px'; box.focus(); box.select(); msg.textContent = t('copyManual'); };
       try { navigator.clipboard.writeText(box.value).then(() => { msg.textContent = t('copied'); }, fallback); } catch (e) { fallback(); }
     });
-    // Quote endpoint: if one is set in CONFIG, the form posts there instead of opening WhatsApp.
-    const waBtn = document.getElementById('wa');
-    waBtn.addEventListener('click', (e) => {
-      if (!CONFIG.quoteEndpoint) return;
-      e.preventDefault();
-      const body = LAST_QUOTE;
-      fetch(CONFIG.quoteEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
-        .then(() => { document.getElementById('copyMsg').textContent = t('sent'); })
-        .catch(() => { document.getElementById('copyMsg').textContent = t('copyManual'); });
+    // "Request a quote" takes the visitor to the contact form with the piece summary filled in.
+    const quoteBtn = document.getElementById('quoteBtn');
+    quoteBtn.addEventListener('click', () => {
+      try { sessionStorage.setItem('sdQuote', JSON.stringify({ summary: LAST_QUOTE ? LAST_QUOTE.summary : '' })); } catch (e) {}
     });
     // "Design something similar" and "Inspired by" buttons load a preset into the builder.
     document.addEventListener('click', (e) => {
@@ -528,6 +516,48 @@ const CONFIG = {
       if (!b) return;
       if (b.hasAttribute('data-idx')) { const it = data.catalog[+b.getAttribute('data-idx')]; loadPreset(it.builder, t('inspPrefix') + tx(it.name)); }
       else { const r = data.reserve[+b.getAttribute('data-res')]; loadPreset(r.builder, t('inspReserve') + r.no + ' · ' + r.name); }
+    });
+  }
+
+  /* ---------- contact form ---------- */
+  function initContact() {
+    const f = document.getElementById('contactForm');
+    if (!f) return;
+    const msg = document.getElementById('cfMsg'), note = document.getElementById('cfNote'), box = document.getElementById('cfText');
+    // Prefill from the builder (saved piece summary) or from a "bespoke piece" link.
+    try {
+      const saved = sessionStorage.getItem('sdQuote');
+      if (saved) { const q = JSON.parse(saved); if (q.summary) { box.value = q.summary; note.hidden = false; } }
+    } catch (e) {}
+    if (!box.value && /[?&]topic=bespoke/.test(location.search)) box.value = t('cfBespoke');
+    const setStatus = (key, bad) => { msg.dataset.key = key || ''; msg.dataset.state = bad ? 'error' : 'ok'; msg.textContent = key ? t(key) : ''; };
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (f.botcheck && f.botcheck.checked) return; // spam trap: real visitors never tick this hidden box
+      const v = Object.fromEntries(new FormData(f).entries());
+      ['name', 'email', 'phone', 'message'].forEach(k => { v[k] = (v[k] || '').trim(); });
+      if (!v.name || !v.email || !v.message) { setStatus('cfNeedFields', true); return; }
+      if ((v.pref === 'phone' || v.pref === 'whatsapp') && !v.phone) { setStatus('cfNeedPhone', true); f.phone.focus(); return; }
+      const prefLabel = { email: 'Email', phone: 'Phone', whatsapp: 'WhatsApp' }[v.pref] || 'Email';
+      const body = ['Name: ' + v.name, 'Email: ' + v.email, 'Phone: ' + (v.phone || '-'), 'Preferred way to be contacted: ' + prefLabel, '', v.message].join('\n');
+      // Fallback: open the visitor's email app with the message ready to send.
+      const openMail = () => {
+        setStatus('cfMailOpen', false);
+        window.location.href = 'mailto:' + CONFIG.emailDisplay + '?subject=' + encodeURIComponent(t('mailSubject') + ': ' + v.name) + '&body=' + encodeURIComponent(body);
+      };
+      if (!CONFIG.formEndpoint) { openMail(); return; }
+      const btn = f.querySelector('[type=submit]'); btn.disabled = true; setStatus('cfSending', false);
+      try {
+        const res = await fetch(CONFIG.formEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ name: v.name, email: v.email, phone: v.phone, contact_preference: prefLabel, message: v.message })
+        });
+        if (res.status === 503) { openMail(); return; } // the email function is not set up yet: use the visitor's email app
+        if (!res.ok) throw new Error('bad status');
+        f.reset(); try { sessionStorage.removeItem('sdQuote'); } catch (e2) {}
+        note.hidden = true; setStatus('cfThanks', false);
+      } catch (err) { setStatus('cfErr', true); } finally { btn.disabled = false; }
     });
   }
 
@@ -546,7 +576,7 @@ const CONFIG = {
   function start(data) {
     window.SITE_DATA = data;
     renderChrome(); applyText(); renderHero(); renderLuxMedia();
-    renderCatalog(data); renderReserve(data); initBuilder(data);
+    renderCatalog(data); renderReserve(data); initBuilder(data); initContact();
     document.documentElement.setAttribute('lang', LANG);
     document.documentElement.setAttribute('dir', LANG === 'he' ? 'rtl' : 'ltr');
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
