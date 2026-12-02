@@ -4,7 +4,8 @@ const CONFIG = {
   whatsappNumber: '972500000000',   // international format, no + or spaces. PLACEHOLDER
   phoneDisplay: '+972 50-000-0000', // shown on the Contact section. PLACEHOLDER
   emailDisplay: 'hello@example.com', // shown on the Contact section. PLACEHOLDER
-  quoteEndpoint: ''                 // leave empty for now (WhatsApp). Later: a URL that receives quote requests.
+  quoteEndpoint: '',                // leave empty for now (WhatsApp). Later: a URL that receives quote requests.
+  showPrices: false                 // keep false until Sara's pricing is consistent. Prices live in data/items.json as "price".
 };
 
 (function () {
@@ -15,7 +16,7 @@ const CONFIG = {
   /* ---------- all visible text, English and Hebrew ---------- */
   const T = {
     en: {
-      brand: 'Atelier', brandSub: 'PRIVATE JEWELER', strip: 'Preview site: names, descriptions and contact details are placeholders.',
+      brand: 'Sara Diamonds', brandSub: 'PRIVATE JEWELER', strip: 'Preview site: names, descriptions and contact details are placeholders.',
       navTennis: 'Tennis', navLux: 'Custom Luxury', navReserve: 'Reserve', navBuild: 'Build your own', navAbout: 'About & Contact',
       langBtn: 'עברית', langAria: 'Switch to Hebrew',
       heroEyebrow: 'Necklaces · Earrings · Bracelets', heroH1: 'Tennis jewelry, designed by you.',
@@ -58,7 +59,7 @@ const CONFIG = {
       aboutEyebrow: 'About', aboutH2: 'About',
       aboutP: "I'm a private jeweler. Every commission starts with a conversation about what matters to you: style, occasion and budget. From there I propose a design, show samples and make a piece that is right for you.",
       contactEyebrow: 'Contact', contactH2: 'Get in touch', kWa: 'WhatsApp', kMail: 'Email', kAppt: 'Appointments', kApptV: 'By arrangement',
-      kBtn: 'Request a quote', foot: 'Preview site. Contact details and copy are placeholders.',
+      kBtn: 'Request a quote', foot: 'Preview site. Contact details and copy are placeholders.', footPrivacy: 'Privacy Policy', footReturns: 'Returns & Exchanges', footTerms: 'Terms of Use', menuAria: 'Menu', discover: 'Discover', ctaH: "Let's start with a conversation", ctaP: "Tell us what you have in mind and we'll come back with a personal quote.", footTag: 'Private jeweler. Tennis jewelry, custom luxury pieces and Reserve designs.', footExplore: 'Explore', mailBtn: 'Send request by email', mailSubject: 'Quote request', mailGeneral: 'Email us',
       waHi: "Hi, I'd like a quote for a piece:", waLux: "Hi, I'd like to talk about a bespoke piece.",
       waNotes: 'Notes', waName: 'Name', waPhone: 'Phone',
       inspPrefix: 'Inspired by: ', inspReserve: 'Inspired by Reserve ',
@@ -76,7 +77,7 @@ const CONFIG = {
       shapeCushion: 'Cushion', shapeMarquise: 'Marquise', shapeHeart: 'Heart'
     },
     he: {
-      brand: 'Atelier', brandSub: 'תכשיטנית פרטית', strip: 'אתר תצוגה: שמות, תיאורים ופרטי קשר הם placeholder.',
+      brand: 'Sara Diamonds', brandSub: 'תכשיטנית פרטית', strip: 'אתר תצוגה: שמות, תיאורים ופרטי קשר הם placeholder.',
       navTennis: 'טניס', navLux: 'יוקרה בעיצוב אישי', navReserve: 'Reserve', navBuild: 'בנו תכשיט', navAbout: 'אודות ויצירת קשר',
       langBtn: 'English', langAria: 'החלפה לאנגלית',
       heroEyebrow: 'שרשראות · עגילים · צמידים', heroH1: 'תכשיטי טניס, בעיצוב שלך.',
@@ -119,7 +120,7 @@ const CONFIG = {
       aboutEyebrow: 'אודות', aboutH2: 'אודות',
       aboutP: 'אני תכשיטנית פרטית. כל עבודה מתחילה בשיחה על מה שחשוב לך: סגנון, אירוע ותקציב. משם אני מציעה עיצוב, מראה דוגמאות ומייצרת תכשיט שמתאים בדיוק לך.',
       contactEyebrow: 'יצירת קשר', contactH2: 'צרו קשר', kWa: 'וואטסאפ', kMail: 'מייל', kAppt: 'פגישות', kApptV: 'בתיאום מראש',
-      kBtn: 'בקשת הצעת מחיר', foot: 'אתר תצוגה. פרטי הקשר והטקסטים הם placeholder.',
+      kBtn: 'בקשת הצעת מחיר', foot: 'אתר תצוגה. פרטי הקשר והטקסטים הם placeholder.', footPrivacy: 'מדיניות פרטיות', footReturns: 'החזרות והחלפות', footTerms: 'תנאי שימוש', menuAria: 'תפריט', discover: 'גלו עוד', ctaH: 'בואו נתחיל בשיחה', ctaP: 'ספרו לנו מה אתם מחפשים ונחזור אליכם עם הצעת מחיר אישית.', footTag: 'תכשיטנית פרטית. תכשיטי טניס, תכשיטי יוקרה בעיצוב אישי ועיצובי Reserve.', footExplore: 'גלו', mailBtn: 'שליחת הבקשה במייל', mailSubject: 'בקשת הצעת מחיר', mailGeneral: 'שלחו לנו מייל',
       waHi: 'שלום, אשמח להצעת מחיר לתכשיט:', waLux: 'שלום, אשמח לדבר על תכשיט בעיצוב אישי.',
       waNotes: 'הערות', waName: 'שם', waPhone: 'טלפון',
       inspPrefix: 'בהשראת: ', inspReserve: 'בהשראת Reserve ',
@@ -261,17 +262,35 @@ const CONFIG = {
     if (headerEl) headerEl.innerHTML =
       '<div class="strip"><div class="wrap">' + t('strip') + '</div></div>' +
       '<header><div class="wrap">' +
+      '<button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="' + t('menuAria') + '"><span></span></button>' +
       '<a class="brand" href="index.html">' + t('brand') + '<small>' + t('brandSub') + '</small></a>' +
-      '<div class="hright"><nav>' + here + '</nav><button class="lang" id="langBtn" type="button" aria-label="' + t('langAria') + '">' + t('langBtn') + '</button></div>' +
+      '<button class="lang" id="langBtn" type="button" aria-label="' + t('langAria') + '">' + t('langBtn') + '</button>' +
+      '<nav id="mainnav">' + here + '</nav>' +
       '</div></header>';
     const footEl = document.getElementById('site-footer');
-    if (footEl) footEl.innerHTML = '<footer><div class="wrap">' + t('foot') + '</div></footer>';
+    if (footEl) {
+      const sfx = LANG === 'he' ? '-he' : '';
+      const links = PAGES.map(p => '<li><a href="' + p.href + '">' + t(p.k) + '</a></li>').join('');
+      footEl.innerHTML = '<footer><div class="wrap"><div class="fgrid">' +
+        '<div><div class="wm">' + t('brand') + '</div><p>' + t('footTag') + '</p></div>' +
+        '<div><h4>' + t('footExplore') + '</h4><ul>' + links + '</ul></div>' +
+        '<div><h4>' + t('contactEyebrow') + '</h4><ul><li>' + t('kWa') + ': <span dir="ltr">' + CONFIG.phoneDisplay + '</span></li><li>' + t('kMail') + ': <span dir="ltr">' + CONFIG.emailDisplay + '</span></li></ul></div>' +
+        '</div><div class="fbottom"><p>' + t('foot') + '</p><nav class="legal-links"><a href="privacy' + sfx + '.html">' + t('footPrivacy') + '</a><a href="returns' + sfx + '.html">' + t('footReturns') + '</a><a href="terms' + sfx + '.html">' + t('footTerms') + '</a></nav></div></div></footer>';
+    }
     const btn = document.getElementById('langBtn');
     if (btn) btn.addEventListener('click', () => setLang(LANG === 'en' ? 'he' : 'en'));
+    const mbtn = document.getElementById('menuBtn');
+    if (mbtn) mbtn.addEventListener('click', () => {
+      const h = mbtn.closest('header'); const open = h.classList.toggle('open');
+      mbtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
     // Placeholders on contact details, from CONFIG
     document.querySelectorAll('[data-config]').forEach(el => {
       const key = el.getAttribute('data-config');
       if (CONFIG[key]) el.textContent = CONFIG[key];
+    });
+    document.querySelectorAll('[data-mail-link]').forEach(a => {
+      a.href = 'mailto:' + CONFIG.emailDisplay + '?subject=' + encodeURIComponent(t('mailSubject'));
     });
     document.querySelectorAll('[data-wa-link]').forEach(a => {
       a.href = 'https://wa.me/' + CONFIG.whatsappNumber + '?text=' + encodeURIComponent(t('waLux'));
@@ -287,10 +306,17 @@ const CONFIG = {
 
   /* ---------- catalog (tennis and luxury pages) ---------- */
   let CUR = 'all';
+  /* Price shown on a card. A piece shows its own price only when CONFIG.showPrices is on AND the piece has a price (see data/items.json). Otherwise: "Priced per order". */
+  function priceLabel(it) {
+    if (CONFIG.showPrices && it.price && typeof it.price.amount === 'number') {
+      return it.price.amount.toLocaleString('en-US') + ' ' + (it.price.currency || '');
+    }
+    return t('price');
+  }
   function catalogCard(it, i) {
     const tag = t('tag' + it.tag.charAt(0).toUpperCase() + it.tag.slice(1));
     return '<article class="card" data-c="' + it.category + '"><div class="plate"><img src="img/' + it.img + '.jpg" alt="' + tx(it.name) + '" loading="lazy"></div>' +
-      '<div class="meta"><span class="tag">' + tag + '</span><h3>' + tx(it.name) + '</h3><span class="price">' + t('price') + '</span>' +
+      '<div class="meta"><span class="tag">' + tag + '</span><h3>' + tx(it.name) + '</h3><span class="price">' + priceLabel(it) + '</span>' +
       '<button class="link" type="button" data-idx="' + i + '">' + t('similar') + '</button></div></article>';
   }
   function renderCatalog(data) {
@@ -387,6 +413,7 @@ const CONFIG = {
     rows.push([t('rQuality'), t(QUAL[['std', 'prem', 'ask'].indexOf(S.quality)])]);
     return rows;
   }
+  let LAST_QUOTE = null;
   function update() {
     const T2 = TYPES[S.type], ci = S.cai / (T2.carats.length - 1);
     const stage = document.getElementById('prevArt');
@@ -400,7 +427,19 @@ const CONFIG = {
     if (S.name.trim()) lines.push(t('waName') + ': ' + S.name.trim());
     if (S.phone.trim()) lines.push(t('waPhone') + ': ' + S.phone.trim());
     const txt = lines.join('\n');
+    // One structured quote request. WhatsApp and the future quoteEndpoint both send this same object.
+    LAST_QUOTE = {
+      version: 1,
+      lang: LANG,
+      kind: 'quote',
+      config: { type: S.type, metal: S.metal, shape: S.shape, setting: S.setting, carat_index: S.cai, size_index: S.szi },
+      contact: { name: S.name.trim(), phone: S.phone.trim() },
+      notes: S.notes.trim(),
+      summary: txt
+    };
     document.getElementById('wa').href = 'https://wa.me/' + CONFIG.whatsappNumber + '?text=' + encodeURIComponent(txt);
+    const mailEl = document.getElementById('mail');
+    if (mailEl) mailEl.href = 'mailto:' + CONFIG.emailDisplay + '?subject=' + encodeURIComponent(t('mailSubject')) + '&body=' + encodeURIComponent(txt);
     document.getElementById('copybox').value = txt;
   }
   function onBuilderChange(e) {
@@ -466,7 +505,7 @@ const CONFIG = {
     waBtn.addEventListener('click', (e) => {
       if (!CONFIG.quoteEndpoint) return;
       e.preventDefault();
-      const body = { summary: document.getElementById('copybox').value, name: S.name, phone: S.phone, notes: S.notes };
+      const body = LAST_QUOTE;
       fetch(CONFIG.quoteEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
         .then(() => { document.getElementById('copyMsg').textContent = t('sent'); })
         .catch(() => { document.getElementById('copyMsg').textContent = t('copyManual'); });
