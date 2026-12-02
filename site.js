@@ -60,7 +60,7 @@ const CONFIG = {
       aboutEyebrow: 'About', aboutH2: 'About',
       aboutP: "I'm a private jeweler. Every commission starts with a conversation about what matters to you: style, occasion and budget. From there I propose a design, show samples and make a piece that is right for you.",
       contactEyebrow: 'Contact', contactH2: 'Get in touch', kWa: 'WhatsApp', kMail: 'Email', kAppt: 'Appointments', kApptV: 'By arrangement',
-      kBtn: 'Request a quote', foot: 'Preview site. Contact details and copy are placeholders.', footPrivacy: 'Privacy Policy', footReturns: 'Returns & Exchanges', footTerms: 'Terms of Use', menuAria: 'Menu', discover: 'Discover', ctaH: "Let's start with a conversation", ctaP: "Tell us what you have in mind and we'll come back with a personal quote.", footTag: 'Private jeweler. Tennis jewelry, custom luxury pieces and Reserve designs.', footExplore: 'Explore', mailBtn: 'Send request by email', mailSubject: 'Quote request', mailGeneral: 'Email us', kPhone: 'Phone',
+      kBtn: 'Request a quote', foot: 'Preview site. Contact details and copy are placeholders.', footPrivacy: 'Privacy Policy', footReturns: 'Returns & Exchanges', footTerms: 'Terms of Use', menuAria: 'Menu', discover: 'Discover', ctaH: "Let's start with a conversation", ctaP: "Tell us what you have in mind and we'll come back with a personal quote.", footTag: 'Private jeweler. Tennis jewelry, custom luxury pieces and Reserve designs.', footExplore: 'Explore', mailBtn: 'Send request by email', mailSubject: 'Quote request', mailGeneral: 'Email us', kPhone: 'Phone', footHome: 'Homepage',
       waHi: "Hi, I'd like a quote for a piece:", waLux: "Hi, I'd like to talk about a bespoke piece.",
       waNotes: 'Notes', waName: 'Name', waPhone: 'Phone',
       inspPrefix: 'Inspired by: ', inspReserve: 'Inspired by Reserve ',
@@ -121,7 +121,7 @@ const CONFIG = {
       aboutEyebrow: 'אודות', aboutH2: 'אודות',
       aboutP: 'אני תכשיטנית פרטית. כל עבודה מתחילה בשיחה על מה שחשוב לך: סגנון, אירוע ותקציב. משם אני מציעה עיצוב, מראה דוגמאות ומייצרת תכשיט שמתאים בדיוק לך.',
       contactEyebrow: 'יצירת קשר', contactH2: 'צרו קשר', kWa: 'וואטסאפ', kMail: 'מייל', kAppt: 'פגישות', kApptV: 'בתיאום מראש',
-      kBtn: 'בקשת הצעת מחיר', foot: 'אתר תצוגה. פרטי הקשר והטקסטים הם placeholder.', footPrivacy: 'מדיניות פרטיות', footReturns: 'החזרות והחלפות', footTerms: 'תנאי שימוש', menuAria: 'תפריט', discover: 'גלו עוד', ctaH: 'בואו נתחיל בשיחה', ctaP: 'ספרו לנו מה אתם מחפשים ונחזור אליכם עם הצעת מחיר אישית.', footTag: 'תכשיטנית פרטית. תכשיטי טניס, תכשיטי יוקרה בעיצוב אישי ועיצובי Reserve.', footExplore: 'גלו', mailBtn: 'שליחת הבקשה במייל', mailSubject: 'בקשת הצעת מחיר', mailGeneral: 'שלחו לנו מייל', kPhone: 'טלפון',
+      kBtn: 'בקשת הצעת מחיר', foot: 'אתר תצוגה. פרטי הקשר והטקסטים הם placeholder.', footPrivacy: 'מדיניות פרטיות', footReturns: 'החזרות והחלפות', footTerms: 'תנאי שימוש', menuAria: 'תפריט', discover: 'גלו עוד', ctaH: 'בואו נתחיל בשיחה', ctaP: 'ספרו לנו מה אתם מחפשים ונחזור אליכם עם הצעת מחיר אישית.', footTag: 'תכשיטנית פרטית. תכשיטי טניס, תכשיטי יוקרה בעיצוב אישי ועיצובי Reserve.', footExplore: 'גלו', mailBtn: 'שליחת הבקשה במייל', mailSubject: 'בקשת הצעת מחיר', mailGeneral: 'שלחו לנו מייל', kPhone: 'טלפון', footHome: 'דף הבית',
       waHi: 'שלום, אשמח להצעת מחיר לתכשיט:', waLux: 'שלום, אשמח לדבר על תכשיט בעיצוב אישי.',
       waNotes: 'הערות', waName: 'שם', waPhone: 'טלפון',
       inspPrefix: 'בהשראת: ', inspReserve: 'בהשראת Reserve ',
@@ -271,12 +271,23 @@ const CONFIG = {
     const footEl = document.getElementById('site-footer');
     if (footEl) {
       const sfx = LANG === 'he' ? '-he' : '';
-      const links = PAGES.map(p => '<li><a href="' + p.href + '">' + t(p.k) + '</a></li>').join('');
       footEl.innerHTML = '<footer><div class="wrap"><div class="fgrid">' +
-        '<div><div class="wm">' + t('brand') + '</div><p>' + t('footTag') + '</p></div>' +
-        '<div><h4>' + t('footExplore') + '</h4><ul>' + links + '</ul></div>' +
-        '<div><h4>' + t('contactEyebrow') + '</h4><ul><li>' + t('kWa') + ': <span dir="ltr">' + CONFIG.phoneDisplay + '</span></li><li>' + t('kPhone') + ': <span dir="ltr">' + CONFIG.mobileDisplay + '</span></li><li>' + t('kMail') + ': <span dir="ltr">' + CONFIG.emailDisplay + '</span></li></ul></div>' +
-        '</div><div class="fbottom"><p>' + t('foot') + '</p><nav class="legal-links"><a href="privacy' + sfx + '.html">' + t('footPrivacy') + '</a><a href="returns' + sfx + '.html">' + t('footReturns') + '</a><a href="terms' + sfx + '.html">' + t('footTerms') + '</a></nav></div></div></footer>';
+        '<ul class="fcol">' +
+          '<li><a href="index.html">' + t('footHome') + '</a></li>' +
+          '<li><a href="about.html#about">' + t('aboutEyebrow') + '</a></li>' +
+          '<li><a href="about.html#contact">' + t('contactEyebrow') + '</a></li>' +
+        '</ul>' +
+        '<ul class="fcol">' + PAGES.filter(p => p.id !== 'about').map(p => '<li><a href="' + p.href + '">' + t(p.k) + '</a></li>').join('') + '</ul>' +
+        '<ul class="fcol">' +
+          '<li><a href="returns' + sfx + '.html">' + t('footReturns') + '</a></li>' +
+          '<li><a href="terms' + sfx + '.html">' + t('footTerms') + '</a></li>' +
+          '<li><a href="privacy' + sfx + '.html">' + t('footPrivacy') + '</a></li>' +
+        '</ul>' +
+        '<div class="fright"><h4>' + t('contactH2') + '</h4><p>' + t('ctaP') + '</p>' +
+          '<ul><li>' + t('kWa') + ': <span dir="ltr">' + CONFIG.phoneDisplay + '</span></li>' +
+          '<li>' + t('kPhone') + ': <span dir="ltr">' + CONFIG.mobileDisplay + '</span></li>' +
+          '<li>' + t('kMail') + ': <span dir="ltr">' + CONFIG.emailDisplay + '</span></li></ul></div>' +
+        '</div><div class="fbottom"><span>&copy; ' + new Date().getFullYear() + ' ' + t('brand') + '</span><span>' + t('foot') + '</span></div></div></footer>';
     }
     const btn = document.getElementById('langBtn');
     if (btn) btn.addEventListener('click', () => setLang(LANG === 'en' ? 'he' : 'en'));

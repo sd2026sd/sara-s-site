@@ -156,8 +156,10 @@ textarea { min-height: 96px; resize: vertical; }
 /* about, contact and process */
 .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; }
 .about p { font-size: 1.15rem; max-width: 30em; color: var(--muted); }
-.crow { display: grid; grid-template-columns: 9em 1fr; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+.crow { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
 .crow span:first-child { color: var(--muted); }
+.crow span { overflow-wrap: anywhere; }
+@media (max-width: 480px) { .crow { grid-template-columns: 6.5em minmax(0, 1fr); } }
 .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
 .step { border-top: 1px solid var(--fg); padding-top: 22px; }
 .step b { font: 300 2.4rem var(--display); display: block; color: var(--accent); }
@@ -171,18 +173,19 @@ textarea { min-height: 96px; resize: vertical; }
 .band p { color: var(--stage-muted); max-width: 32em; margin-inline: auto; }
 .band .cta { justify-content: center; }
 
-/* footer */
-footer { background: var(--surface); border-top: 1px solid var(--line); padding-block: 72px 32px; font-size: .9rem; color: var(--muted); }
-.fgrid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 48px; }
-.fgrid .wm { font-family: var(--display); font-size: 1.3rem; font-weight: 300; letter-spacing: .3em; text-transform: uppercase; color: var(--fg); margin-bottom: 14px; }
-.fgrid h4 { margin: 0 0 14px; font: 500 .68rem var(--body); letter-spacing: .24em; text-transform: uppercase; color: var(--accent); }
-.fgrid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.fgrid a { text-decoration: none; }
-.fgrid a:hover { color: var(--fg); text-decoration: underline; }
-.fbottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 32px; margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--line); font-size: .78rem; }
-.legal-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
-.legal-links a { text-decoration: none; }
-.legal-links a:hover { color: var(--fg); text-decoration: underline; }
+/* footer: delicate link columns on the left, contact block on the right */
+footer { background: var(--bg); border-top: 1px solid var(--line); padding-block: 72px 32px; color: var(--fg); }
+.fgrid { display: grid; grid-template-columns: auto auto auto minmax(0, 1fr); gap: 40px 80px; align-items: start; }
+.fcol { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; }
+.fcol a { text-decoration: none; transition: color .2s; }
+.fcol a:hover, .fcol a:focus-visible { color: var(--accent); outline: none; }
+.fright { justify-self: end; text-align: end; max-width: 440px; }
+.fright h4 { margin: 0 0 14px; font: 400 1rem var(--body); letter-spacing: .16em; text-transform: uppercase; }
+.fright p { color: var(--muted); font-size: .95rem; margin-bottom: 22px; }
+.fright ul { list-style: none; margin: 0; padding: 0 0 14px; display: grid; gap: 8px; font-size: .92rem; border-bottom: 1px solid var(--fg); }
+.fright li { color: var(--muted); }
+.fright li span { color: var(--fg); }
+.fbottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 32px; margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line); font-size: .74rem; letter-spacing: .08em; color: var(--muted); }
 
 /* legal pages */
 .legal { max-width: 720px; }
@@ -193,14 +196,14 @@ footer { background: var(--surface); border-top: 1px solid var(--line); padding-
 
 /* Hebrew: no letter-spacing or uppercase on Hebrew text */
 html[lang="he"] .eyebrow, html[lang="he"] .btn, html[lang="he"] .chip, html[lang="he"] .link, html[lang="he"] .card .tag,
-html[lang="he"] nav#mainnav, html[lang="he"] legend, html[lang="he"] .tile .more, html[lang="he"] .fgrid h4, html[lang="he"] .hero .facts,
+html[lang="he"] nav#mainnav, html[lang="he"] legend, html[lang="he"] .tile .more, html[lang="he"] .fcol, html[lang="he"] .fright h4, html[lang="he"] .fbottom, html[lang="he"] .hero .facts,
 html[lang="he"] .brand small, html[lang="he"] .rcard .no { letter-spacing: .04em; text-transform: none; }
 html[lang="he"] .menu { margin-left: 0; margin-right: -10px; }
 
 @media (max-width: 960px) {
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
-  .fgrid { grid-template-columns: 1fr 1fr; }
-  .fgrid > :first-child { grid-column: 1 / -1; }
+  .fgrid { grid-template-columns: repeat(3, auto); gap: 44px 48px; justify-content: space-between; }
+  .fright { grid-column: 1 / -1; justify-self: start; text-align: start; max-width: 520px; }
 }
 @media (max-width: 860px) {
   section { padding-block: 64px; }
@@ -225,7 +228,9 @@ html[lang="he"] .menu { margin-left: 0; margin-right: -10px; }
   .rgrid { grid-template-columns: minmax(0, 1fr); }
   .tiles { gap: 28px 12px; }
   .tile h3 { font-size: 1.2rem; }
-  .fgrid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; }
+  .fcol { font-size: .74rem; letter-spacing: .12em; }
+  .fcol:nth-child(3) { grid-column: 1 / -1; }
   .btn { padding: .95rem 1.4rem; }
 }
 @media (prefers-reduced-motion: reduce) {
