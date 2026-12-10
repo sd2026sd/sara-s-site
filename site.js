@@ -57,7 +57,7 @@ const CONFIG = {
       aboutEyebrow: 'About', aboutH2: 'About',
       aboutP: "I'm a private jeweler. Every commission starts with a conversation about what matters to you: style, occasion and budget. From there I propose a design, show samples and make a piece that is right for you.",
       contactEyebrow: 'Contact', contactH2: 'Get in touch', kMail: 'Email', kAppt: 'Appointments', kApptV: 'By arrangement',
-      kBtn: 'Request a quote', foot: 'Preview site. Contact details and copy are placeholders.', footPrivacy: 'Privacy Policy', footReturns: 'Returns & Exchanges', footTerms: 'Terms of Use', menuAria: 'Menu', discover: 'Discover', ctaH: "Let's start with a conversation", ctaP: "Tell us what you have in mind and we'll come back with a personal quote.", footTag: 'Private jeweler. Tennis jewelry, custom luxury pieces and Reserve designs.', footExplore: 'Explore', mailBtn: 'Send request by email', mailSubject: 'Quote request', mailGeneral: 'Email us', footHome: 'Homepage', navContact: 'Contact', cfH: 'Contact', cfIntro1: 'For custom designs, size adjustments, requests or any questions please email', cfIntro2: 'or fill out the form below.', cfName: 'Name', cfEmail: 'Email', cfPhone: 'Phone', cfMsg: 'Comment', cfHow: 'How would you like us to contact you?', cfPrefEmail: 'Email', cfPrefPhone: 'Phone', cfPrefWa: 'WhatsApp', cfSubmit: 'Submit', cfSending: 'Sending…', cfThanks: 'Thank you. Your message was sent, and Sara will reply soon.', cfErr: 'Something went wrong. Please email us directly instead.', cfNeedPhone: 'Please add a phone number so we can reach you that way.', cfNeedFields: 'Please fill in your name, email and a message.', cfMailOpen: 'Your email app will open so you can send this message.', cfQuoteNote: 'Your piece details are included in the message.', cfBespoke: "Hi, I'd like to talk about a bespoke piece.",
+      kBtn: 'Request a quote', foot: 'Preview site. Contact details and copy are placeholders.', footPrivacy: 'Privacy Policy', footReturns: 'Returns & Exchanges', footTerms: 'Terms of Use', menuAria: 'Menu', discover: 'Discover', ctaH: "Let's start with a conversation", ctaP: "Tell us what you have in mind and we'll come back with a personal quote.", footTag: 'Private jeweler. Tennis jewelry, custom luxury pieces and Reserve designs.', footExplore: 'Explore', mailBtn: 'Send request by email', mailSubject: 'Quote request', mailGeneral: 'Email us', footHome: 'Homepage', footSize: 'Size Guide', navContact: 'Contact', cfH: 'Contact', cfIntro1: 'For custom designs, size adjustments, requests or any questions please email', cfIntro2: 'or fill out the form below.', cfName: 'Name', cfEmail: 'Email', cfPhone: 'Phone', cfMsg: 'Comment', cfHow: 'How would you like us to contact you?', cfPrefEmail: 'Email', cfPrefPhone: 'Phone', cfPrefWa: 'WhatsApp', cfSubmit: 'Submit', cfSending: 'Sending…', cfThanks: 'Thank you. Your message was sent, and Sara will reply soon.', cfErr: 'Something went wrong. Please email us directly instead.', cfNeedPhone: 'Please add a phone number so we can reach you that way.', cfNeedFields: 'Please fill in your name, email and a message.', cfMailOpen: 'Your email app will open so you can send this message.', cfQuoteNote: 'Your piece details are included in the message.', cfBespoke: "Hi, I'd like to talk about a bespoke piece.",
       waHi: "Hi, I'd like a quote for a piece:", 
       waNotes: 'Notes', waName: 'Name', waPhone: 'Phone',
       inspPrefix: 'Inspired by: ', inspReserve: 'Inspired by Reserve ',
@@ -118,7 +118,7 @@ const CONFIG = {
       aboutEyebrow: 'אודות', aboutH2: 'אודות',
       aboutP: 'אני תכשיטנית פרטית. כל עבודה מתחילה בשיחה על מה שחשוב לך: סגנון, אירוע ותקציב. משם אני מציעה עיצוב, מראה דוגמאות ומייצרת תכשיט שמתאים בדיוק לך.',
       contactEyebrow: 'יצירת קשר', contactH2: 'צרו קשר', kMail: 'מייל', kAppt: 'פגישות', kApptV: 'בתיאום מראש',
-      kBtn: 'בקשת הצעת מחיר', foot: 'אתר תצוגה. פרטי הקשר והטקסטים הם placeholder.', footPrivacy: 'מדיניות פרטיות', footReturns: 'החזרות והחלפות', footTerms: 'תנאי שימוש', menuAria: 'תפריט', discover: 'גלו עוד', ctaH: 'בואו נתחיל בשיחה', ctaP: 'ספרו לנו מה אתם מחפשים ונחזור אליכם עם הצעת מחיר אישית.', footTag: 'תכשיטנית פרטית. תכשיטי טניס, תכשיטי יוקרה בעיצוב אישי ועיצובי Reserve.', footExplore: 'גלו', mailBtn: 'שליחת הבקשה במייל', mailSubject: 'בקשת הצעת מחיר', mailGeneral: 'שלחו לנו מייל', footHome: 'דף הבית', navContact: 'יצירת קשר', cfH: 'יצירת קשר', cfIntro1: 'לעיצובים בהתאמה אישית, התאמות מידה, בקשות או כל שאלה, כתבו לנו בדוא"ל', cfIntro2: 'או מלאו את הטופס שלמטה.', cfName: 'שם', cfEmail: 'דוא"ל', cfPhone: 'טלפון', cfMsg: 'הודעה', cfHow: 'איך תרצו שניצור איתכם קשר?', cfPrefEmail: 'דוא"ל', cfPrefPhone: 'טלפון', cfPrefWa: 'וואטסאפ', cfSubmit: 'שליחה', cfSending: 'שולח…', cfThanks: 'תודה. ההודעה נשלחה, ושרה תחזור אליכם בקרוב.', cfErr: 'משהו השתבש. אנא כתבו לנו ישירות בדוא"ל.', cfNeedPhone: 'אנא הוסיפו מספר טלפון כדי שנוכל ליצור קשר בדרך זו.', cfNeedFields: 'אנא מלאו שם, דוא"ל והודעה.', cfMailOpen: 'אפליקציית הדוא"ל שלכם תיפתח כדי לשלוח את ההודעה.', cfQuoteNote: 'פרטי התכשיט כלולים בהודעה.', cfBespoke: 'שלום, אשמח לדבר על תכשיט בעיצוב אישי.',
+      kBtn: 'בקשת הצעת מחיר', foot: 'אתר תצוגה. פרטי הקשר והטקסטים הם placeholder.', footPrivacy: 'מדיניות פרטיות', footReturns: 'החזרות והחלפות', footTerms: 'תנאי שימוש', menuAria: 'תפריט', discover: 'גלו עוד', ctaH: 'בואו נתחיל בשיחה', ctaP: 'ספרו לנו מה אתם מחפשים ונחזור אליכם עם הצעת מחיר אישית.', footTag: 'תכשיטנית פרטית. תכשיטי טניס, תכשיטי יוקרה בעיצוב אישי ועיצובי Reserve.', footExplore: 'גלו', mailBtn: 'שליחת הבקשה במייל', mailSubject: 'בקשת הצעת מחיר', mailGeneral: 'שלחו לנו מייל', footHome: 'דף הבית', footSize: 'מדריך מידות', navContact: 'יצירת קשר', cfH: 'יצירת קשר', cfIntro1: 'לעיצובים בהתאמה אישית, התאמות מידה, בקשות או כל שאלה, כתבו לנו בדוא"ל', cfIntro2: 'או מלאו את הטופס שלמטה.', cfName: 'שם', cfEmail: 'דוא"ל', cfPhone: 'טלפון', cfMsg: 'הודעה', cfHow: 'איך תרצו שניצור איתכם קשר?', cfPrefEmail: 'דוא"ל', cfPrefPhone: 'טלפון', cfPrefWa: 'וואטסאפ', cfSubmit: 'שליחה', cfSending: 'שולח…', cfThanks: 'תודה. ההודעה נשלחה, ושרה תחזור אליכם בקרוב.', cfErr: 'משהו השתבש. אנא כתבו לנו ישירות בדוא"ל.', cfNeedPhone: 'אנא הוסיפו מספר טלפון כדי שנוכל ליצור קשר בדרך זו.', cfNeedFields: 'אנא מלאו שם, דוא"ל והודעה.', cfMailOpen: 'אפליקציית הדוא"ל שלכם תיפתח כדי לשלוח את ההודעה.', cfQuoteNote: 'פרטי התכשיט כלולים בהודעה.', cfBespoke: 'שלום, אשמח לדבר על תכשיט בעיצוב אישי.',
       waHi: 'שלום, אשמח להצעת מחיר לתכשיט:', 
       waNotes: 'הערות', waName: 'שם', waPhone: 'טלפון',
       inspPrefix: 'בהשראת: ', inspReserve: 'בהשראת Reserve ',
@@ -277,6 +277,7 @@ const CONFIG = {
         '</ul>' +
         '<ul class="fcol">' + PAGES.filter(p => ['tennis', 'luxury', 'reserve', 'build'].includes(p.id)).map(p => '<li><a href="' + p.href + '">' + t(p.k) + '</a></li>').join('') + '</ul>' +
         '<ul class="fcol">' +
+          '<li><a href="size-guide' + sfx + '.html">' + t('footSize') + '</a></li>' +
           '<li><a href="returns' + sfx + '.html">' + t('footReturns') + '</a></li>' +
           '<li><a href="terms' + sfx + '.html">' + t('footTerms') + '</a></li>' +
           '<li><a href="privacy' + sfx + '.html">' + t('footPrivacy') + '</a></li>' +
@@ -567,6 +568,9 @@ const CONFIG = {
     document.documentElement.setAttribute('lang', l);
     document.documentElement.setAttribute('dir', l === 'he' ? 'rtl' : 'ltr');
     try { localStorage.setItem('atelierLang', l); } catch (e) {}
+    // Pages that exist in both languages (policies, size guide): switch to the matching page.
+    const sib = document.body.dataset[l];
+    if (sib && !location.pathname.endsWith('/' + sib)) { location.href = sib; return; }
     renderChrome(); applyText(); renderHero(); renderLuxMedia();
     if (window.SITE_DATA) { renderCatalog(window.SITE_DATA); renderReserve(window.SITE_DATA); }
     if (form) { buildStatic(); buildDyn(); syncInputs(); update(); }
@@ -575,6 +579,10 @@ const CONFIG = {
   /* ---------- start ---------- */
   function start(data) {
     window.SITE_DATA = data;
+    // On a page that exists in only one language, the page's own language wins.
+    const bd = document.body.dataset;
+    if (bd.he && location.pathname.endsWith('/' + bd.he)) { LANG = 'he'; } else if (bd.en && location.pathname.endsWith('/' + bd.en)) { LANG = 'en'; }
+    if (bd.en) { try { localStorage.setItem('atelierLang', LANG); } catch (e) {} }
     renderChrome(); applyText(); renderHero(); renderLuxMedia();
     renderCatalog(data); renderReserve(data); initBuilder(data); initContact();
     document.documentElement.setAttribute('lang', LANG);
